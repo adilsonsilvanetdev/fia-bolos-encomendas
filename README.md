@@ -3,7 +3,7 @@
 App simples de cadastro de encomendas da **Fia Bolos & Doces**
 (@bolos_e_doces_da_fia), baseado na ficha de encomenda em PDF.
 
-**Versão 1.1.1** — valor a pagar, forma de pagamento, consulta de pedidos, ícone de aplicativo e uso offline.
+**Versão 1.2.0** — quantidade com −/+, taxa de entrega somada ao total, valor a pagar, forma de pagamento, consulta de pedidos, ícone de aplicativo e uso offline.
 
 App no ar: https://adilsonsilvanetdev.github.io/fia-bolos-encomendas/
 
@@ -12,7 +12,9 @@ App no ar: https://adilsonsilvanetdev.github.io/fia-bolos-encomendas/
 - **Primeira tela: cadastro**, igual à ficha (dados do cliente, dados da
   encomenda, data e entrega, valor e pagamento, observações).
 - **Valor a pagar** em R$ e **forma de pagamento** selecionável:
-  Crédito, Débito, Pix ou Dinheiro.
+  Crédito, Débito, Pix ou Dinheiro. Com entrega, aparece a **taxa de
+  entrega**, somada no **total do pedido**.
+- **Quantidade** com botões − e + no cadastro.
 - Opções selecionáveis: produto (pode marcar mais de um), sabor
   (10 sabores mais comuns, pode marcar mais de um) e peso
   (500 g a 5 kg), sempre com opção "Outro".
@@ -68,5 +70,5 @@ Arquivo `encomendas-fia-bolos-e-doces-AAAA-MM-DD.csv`, com separador
 `;` e acentos corretos, uma linha por pedido e as colunas da ficha
 (cliente, telefone/WhatsApp, datas, produto, descrição, sabor,
 recheio, quantidade, tamanho/peso, horário, retirada ou entrega,
-endereço, valor a pagar, forma de pagamento e observações). Produtos e sabores múltiplos aparecem
+endereço, valor a pagar, taxa de entrega, total do pedido, forma de pagamento e observações). Produtos e sabores múltiplos aparecem
 juntos, separados por ` + `.

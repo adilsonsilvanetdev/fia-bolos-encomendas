@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.2.0 — 2026-12-18
+
+- Quantidade com botões − e + no cadastro.
+- Campo "Taxa de entrega" quando a opção é entrega, somado ao
+  valor a pagar no "Total do pedido" (cadastro, consulta, resumo,
+  WhatsApp e planilha).
+
 ## 1.1.1 — 2026-12-18
 
 - Espaçamento maior nos cartões de pedido: o rótulo

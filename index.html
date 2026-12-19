@@ -63,6 +63,14 @@
   .pedido dd{margin:0;overflow-wrap:anywhere}
   .vazio{text-align:center;color:var(--suave);padding:26px 10px}
   .backup{font-size:13px;color:var(--suave);text-align:center;margin-top:10px}
+  .quantidade{display:flex;align-items:center;gap:14px}
+  .quantidade button{width:52px;height:52px;border-radius:50%;border:2px solid var(--rosa-forte);
+    background:#fff;color:var(--rosa-forte);font-size:28px;font-weight:700;line-height:1;
+    cursor:pointer;flex:0 0 auto}
+  .quantidade button:active{background:var(--rosa-forte);color:#fff}
+  .quantidade .numero{font-size:24px;font-weight:700;min-width:44px;text-align:center}
+  .total-pedido{background:var(--rosa-claro);border-radius:12px;padding:12px 14px;
+    margin-top:14px;font-size:17px;font-weight:700;color:var(--rosa-forte);text-align:center}
   .resumo{background:var(--rosa-claro);border-radius:12px;padding:12px 14px;
     margin:14px 0;font-weight:700;color:var(--rosa-forte);text-align:center}
   @media (max-width:480px){.pedido dl{grid-template-columns:148px 1fr;gap:9px 14px}}
@@ -102,8 +110,12 @@
         <input type="text" id="sabor-outro" class="outro" placeholder="Qual sabor?">
         <label for="recheio">Recheio</label>
         <input type="text" id="recheio" placeholder="Recheio">
-        <label for="quantidade">Quantidade</label>
-        <input type="text" id="quantidade" inputmode="numeric" placeholder="Quantidade">
+        <label>Quantidade</label>
+        <div class="quantidade">
+          <button type="button" id="qtd-menos" aria-label="Diminuir quantidade">−</button>
+          <span class="numero" id="quantidade">1</span>
+          <button type="button" id="qtd-mais" aria-label="Aumentar quantidade">+</button>
+        </div>
         <label>Tamanho/Peso</label>
         <div class="chips" id="pesos"></div>
         <input type="text" id="peso-outro" class="outro" placeholder="Qual tamanho/peso? Ex.: travessa 1,5 L">
@@ -127,6 +139,11 @@
         <h2>4. VALOR E PAGAMENTO</h2>
         <label for="valor-pagar">Valor a pagar (R$)</label>
         <input type="text" id="valor-pagar" inputmode="decimal" placeholder="Ex.: 150,00">
+        <div id="taxa-wrap" class="oculto">
+          <label for="taxa-entrega">Taxa de entrega (R$)</label>
+          <input type="text" id="taxa-entrega" inputmode="decimal" placeholder="Ex.: 10,00">
+        </div>
+        <div class="total-pedido" id="total-pedido">Total do pedido: R$ 0,00</div>
         <label>Forma de pagamento</label>
         <div class="chips" id="pagamento"></div>
       </section>
@@ -174,7 +191,7 @@
 </div>
 <script>
 "use strict";
-/* Fia Bolos & Doces — Encomendas (v1.1.1)
+/* Fia Bolos & Doces — Encomendas (v1.2.0)
    Sem banco de dados: os pedidos ficam no localStorage deste aparelho.
    A planilha exportada (CSV) é a cópia de segurança. */
 
@@ -190,6 +207,7 @@ let pedidos = carregar();
 let editandoId = null;
 const selecao = { produtos:new Set(), sabores:new Set(), peso:"", entrega:ENTREGAS[0], pagamento:"" };
 const filtro = { busca:"", data:"", pagamento:"" };
+let quantidadeAtual = 1;
 
 const $ = id => document.getElementById(id);
 
@@ -215,11 +233,13 @@ function normalizarPedido(p){
     dataPedido: p.dataPedido || "", produtos: paraLista(p.produtos || p.produto),
     descricao: p.descricao || "", sabores: paraLista(p.sabores || p.sabor),
     saborOutro: p.saborOutro || "", recheio: p.recheio || "",
-    quantidade: p.quantidade || "", peso: p.peso || "", pesoOutro: p.pesoOutro || "",
+    quantidade: Math.max(1, parseInt(p.quantidade, 10) || 1), peso: p.peso || "", pesoOutro: p.pesoOutro || "",
     dataEntrega: p.dataEntrega || "", horario: p.horario || "",
     entrega: p.entrega || ENTREGAS[0], endereco: p.endereco || "",
     valorPagar: (p.valorPagar === null || p.valorPagar === undefined || p.valorPagar === "")
       ? null : Number(p.valorPagar),
+    taxaEntrega: (p.taxaEntrega === null || p.taxaEntrega === undefined || p.taxaEntrega === "")
+      ? null : Number(p.taxaEntrega),
     formaPagamento: p.formaPagamento || "",
     observacoes: p.observacoes || ""
   };
@@ -262,6 +282,9 @@ function lerDinheiro(texto){
   const numero = Number(texto);
   return isNaN(numero) ? null : Math.round(numero * 100) / 100;
 }
+function totalPedido(p){
+  return (p.valorPagar || 0) + (p.entrega === ENTREGAS[1] ? (p.taxaEntrega || 0) : 0);
+}
 function pesoTexto(p){
   return p.peso === "Outro" && p.pesoOutro ? p.pesoOutro : p.peso;
 }
@@ -294,7 +317,18 @@ function atualizarFormulario(){
   $("sabor-outro").classList.toggle("aberto", selecao.sabores.has("Outro"));
   $("peso-outro").classList.toggle("aberto", selecao.peso === "Outro");
   $("endereco-wrap").classList.toggle("oculto", selecao.entrega !== ENTREGAS[1]);
+  $("taxa-wrap").classList.toggle("oculto", selecao.entrega !== ENTREGAS[1]);
+  $("quantidade").textContent = quantidadeAtual;
+  const total = (lerDinheiro($("valor-pagar").value) || 0) +
+    (selecao.entrega === ENTREGAS[1] ? (lerDinheiro($("taxa-entrega").value) || 0) : 0);
+  $("total-pedido").textContent = "Total do pedido: " + dinheiro(total);
 }
+$("qtd-mais").addEventListener("click", () => { quantidadeAtual++; atualizarFormulario(); });
+$("qtd-menos").addEventListener("click", () => {
+  quantidadeAtual = Math.max(1, quantidadeAtual - 1); atualizarFormulario();
+});
+$("valor-pagar").addEventListener("input", atualizarFormulario);
+$("taxa-entrega").addEventListener("input", atualizarFormulario);
 montarChips("produtos", PRODUTOS, v => { alternar(selecao.produtos, v); atualizarFormulario(); });
 montarChips("sabores",  SABORES,  v => { alternar(selecao.sabores, v);  atualizarFormulario(); });
 montarChips("pesos",    PESOS,    v => { selecao.peso = selecao.peso === v ? "" : v; atualizarFormulario(); });
@@ -324,6 +358,7 @@ function limparFormulario(){
   $("data-pedido").value = hojeISO();
   selecao.produtos.clear(); selecao.sabores.clear();
   selecao.peso = ""; selecao.entrega = ENTREGAS[0]; selecao.pagamento = "";
+  quantidadeAtual = 1;
   $("btn-salvar").textContent = "Salvar pedido";
   atualizarFormulario();
 }
@@ -338,7 +373,7 @@ function lerFormulario(){
     sabores: [...selecao.sabores],
     saborOutro: $("sabor-outro").value.trim(),
     recheio: $("recheio").value.trim(),
-    quantidade: $("quantidade").value.trim(),
+    quantidade: quantidadeAtual,
     peso: selecao.peso,
     pesoOutro: $("peso-outro").value.trim(),
     dataEntrega: $("data-entrega").value,
@@ -346,6 +381,8 @@ function lerFormulario(){
     entrega: selecao.entrega,
     endereco: $("endereco").value.trim(),
     valorPagar: lerDinheiro($("valor-pagar").value),
+    taxaEntrega: selecao.entrega === ENTREGAS[1]
+      ? lerDinheiro($("taxa-entrega").value) : null,
     formaPagamento: selecao.pagamento,
     observacoes: $("observacoes").value.trim()
   });
@@ -368,11 +405,13 @@ function preencherFormulario(p){
   $("cliente").value = p.cliente; $("telefone").value = p.telefone;
   $("data-pedido").value = p.dataPedido || hojeISO();
   $("descricao").value = p.descricao; $("sabor-outro").value = p.saborOutro;
-  $("recheio").value = p.recheio; $("quantidade").value = p.quantidade;
+  $("recheio").value = p.recheio; quantidadeAtual = p.quantidade;
   $("peso-outro").value = p.pesoOutro; $("data-entrega").value = p.dataEntrega;
   $("horario").value = p.horario; $("endereco").value = p.endereco;
   $("valor-pagar").value = p.valorPagar === null ? ""
     : p.valorPagar.toLocaleString("pt-BR", {minimumFractionDigits:2});
+  $("taxa-entrega").value = p.taxaEntrega === null ? ""
+    : p.taxaEntrega.toLocaleString("pt-BR", {minimumFractionDigits:2});
   $("observacoes").value = p.observacoes;
   selecao.produtos = new Set(p.produtos.filter(v => PRODUTOS.includes(v)));
   selecao.sabores  = new Set(p.sabores.filter(v => SABORES.includes(v)));
@@ -412,6 +451,8 @@ function linkWhatsApp(p){
     pesoTexto(p) ? "Tamanho/Peso: " + pesoTexto(p) + "." : "",
     p.valorPagar !== null ? "Valor a pagar: " + dinheiro(p.valorPagar) +
       (p.formaPagamento ? " (" + p.formaPagamento + ")" : "") + "." : "",
+    p.entrega === ENTREGAS[1] && p.taxaEntrega ? "Taxa de entrega: " +
+      dinheiro(p.taxaEntrega) + ". Total do pedido: " + dinheiro(totalPedido(p)) + "." : "",
     (p.entrega === ENTREGAS[1] ? "Entrega" : "Retirada") + " em " +
       dataBR(p.dataEntrega) + (p.horario ? " às " + p.horario : "") + ".",
     "Obrigada pela preferência e confiança!"
@@ -430,7 +471,7 @@ function renderizarPedidos(){
     .filter(p => !termo || [p.cliente, p.telefone, p.produtos.join(" "),
       saboresTexto(p)].join(" ").toLowerCase().includes(termo))
     .sort((a,b) => (a.dataEntrega + a.horario).localeCompare(b.dataEntrega + b.horario));
-  const total = ordenados.reduce((soma, p) => soma + (p.valorPagar || 0), 0);
+  const total = ordenados.reduce((soma, p) => soma + totalPedido(p), 0);
   $("resumo-consulta").textContent = ordenados.length +
     (ordenados.length === 1 ? " pedido" : " pedidos") +
     " • Total a pagar: " + dinheiro(total);
@@ -457,6 +498,9 @@ function renderizarPedidos(){
         linha("Tamanho/Peso", pesoTexto(p)) +
         linha("Endereço", p.endereco) +
         linha("Valor a pagar", dinheiro(p.valorPagar)) +
+        linha("Taxa de entrega", p.entrega === ENTREGAS[1] ? dinheiro(p.taxaEntrega) : "") +
+        linha("Total do pedido", (p.valorPagar !== null || p.taxaEntrega)
+          ? dinheiro(totalPedido(p)) : "") +
         linha("Forma de pagamento", p.formaPagamento) +
         linha("Observações", p.observacoes) +
       "</dl>" +
@@ -490,7 +534,7 @@ function renderizarPedidos(){
 /* ---------- exportar / importar planilha (CSV) ---------- */
 const COLUNAS = ["Cliente","Telefone/WhatsApp","Data do pedido","Produto","Descrição",
   "Sabor","Recheio","Quantidade","Tamanho/Peso","Data da entrega","Horário",
-  "Retirada ou entrega","Endereço","Valor a pagar","Forma de pagamento","Observações"];
+  "Retirada ou entrega","Endereço","Valor a pagar","Taxa de entrega","Total do pedido","Forma de pagamento","Observações"];
 function celulaCSV(valor){
   const texto = String(valor ?? "");
   return /[";\n]/.test(texto) ? '"' + texto.replace(/"/g, '""') + '"' : texto;
@@ -505,6 +549,10 @@ $("btn-exportar").addEventListener("click", () => {
     p.horario, p.entrega, p.endereco,
     p.valorPagar === null ? "" : p.valorPagar.toLocaleString("pt-BR",
       {minimumFractionDigits:2, useGrouping:false}),
+    p.entrega === ENTREGAS[1] && p.taxaEntrega !== null
+      ? p.taxaEntrega.toLocaleString("pt-BR", {minimumFractionDigits:2, useGrouping:false}) : "",
+    (p.valorPagar !== null || p.taxaEntrega)
+      ? totalPedido(p).toLocaleString("pt-BR", {minimumFractionDigits:2, useGrouping:false}) : "",
     p.formaPagamento, p.observacoes
   ].map(celulaCSV).join(";")));
   const arquivo = new Blob(["\ufeff" + linhas.join("\r\n")],
@@ -593,6 +641,7 @@ $("arquivo-importar").addEventListener("change", evento => {
         endereco: pegar(linha, "Endereço"),
         valorPagar: lerDinheiro(pegar(linha, "Valor a pagar") ||
                                 pegar(linha, "Valor total")),
+        taxaEntrega: lerDinheiro(pegar(linha, "Taxa de entrega")),
         formaPagamento: pegar(linha, "Forma de pagamento"),
         observacoes: pegar(linha, "Observações")
       });
