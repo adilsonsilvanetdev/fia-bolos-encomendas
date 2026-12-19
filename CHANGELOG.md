@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.2.1 — 2026-12-19
+
+- Botões − e + da quantidade e o número menores.
+
 ## 1.2.0 — 2026-12-18
 
 - Quantidade com botões − e + no cadastro.
