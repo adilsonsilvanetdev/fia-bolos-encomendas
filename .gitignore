@@ -1,0 +1,9 @@
+# Planilhas exportadas contêm dados de clientes: nunca versionar
+*.csv
+encomendas-*.csv
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

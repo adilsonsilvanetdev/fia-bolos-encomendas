@@ -1,0 +1,39 @@
+COMO USAR O APP DE ENCOMENDAS — FIA BOLOS & DOCES
+
+1) CADASTRAR UM PEDIDO
+Ao abrir o app, a primeira tela já é o cadastro, igual à ficha.
+Preencha os dados do cliente e da encomenda, toque nas opções
+para selecionar: produto (pode marcar mais de um), sabor
+(pode marcar mais de um), peso e retirada/entrega.
+Escolha a data no calendário, informe o horário e toque
+em "Salvar pedido".
+
+2) VER OS PEDIDOS
+Toque em "Pedidos", no final da tela de cadastro.
+Ali aparecem todos os pedidos com os dados completos.
+Em cada pedido dá para:
+- tocar em "WhatsApp do cliente" para abrir a conversa
+  com o resumo já pronto (dá para editar antes de enviar);
+- editar o pedido;
+- excluir o pedido.
+Para cadastrar outro, toque em "Novo cadastro".
+
+3) BACKUP NA PLANILHA (IMPORTANTE)
+Os pedidos ficam salvos somente neste aparelho — não há
+banco de dados. Por isso:
+- Toque em "Exportar planilha" pelo menos 1 vez por semana
+  e guarde o arquivo baixado (ele abre no Excel e no
+  Google Planilhas). Ele é a cópia de segurança.
+- Antes de trocar de celular, apagar o navegador ou
+  limpar os dados do aparelho, exporte a planilha.
+- Para recuperar os pedidos ou passar para outro aparelho,
+  abra o app no aparelho novo, vá em "Pedidos" e toque em
+  "Importar planilha", escolhendo o arquivo exportado.
+  Os pedidos voltam sem duplicar.
+
+RESUMO RÁPIDO
+Cadastrar: tela inicial > Salvar pedido
+Consultar: botão Pedidos
+Chamar o cliente: WhatsApp do cliente
+Backup: Pedidos > Exportar planilha
+Recuperar: Pedidos > Importar planilha
