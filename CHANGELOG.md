@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 1.1.0 — 2026-12-18
+
+- Seção "4. Valor e pagamento" no cadastro: valor a pagar em R$ e
+  forma de pagamento selecionável (Crédito, Débito, Pix, Dinheiro).
+- Consulta de pedidos em tela: busca, filtro por data de entrega e
+  por forma de pagamento, resumo com quantidade e total a pagar.
+- Planilha e mensagem do WhatsApp incluem valor e forma de pagamento;
+  importação continua aceitando planilhas da v1.0.0.
+- Ícone de aplicativo com a logo original, tela cheia e offline.
+
 ## 1.0.0 — 2026-12-18
 
 Primeira versão para o GitHub.

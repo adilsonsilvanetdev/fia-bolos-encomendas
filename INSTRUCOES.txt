@@ -5,12 +5,18 @@ Ao abrir o app, a primeira tela já é o cadastro, igual à ficha.
 Preencha os dados do cliente e da encomenda, toque nas opções
 para selecionar: produto (pode marcar mais de um), sabor
 (pode marcar mais de um), peso e retirada/entrega.
-Escolha a data no calendário, informe o horário e toque
-em "Salvar pedido".
+Escolha a data no calendário, informe o horário, o valor
+a pagar e toque na forma de pagamento (Crédito, Débito,
+Pix ou Dinheiro). Depois toque em "Salvar pedido".
 
-2) VER OS PEDIDOS
+2) CONSULTAR OS PEDIDOS
 Toque em "Pedidos", no final da tela de cadastro.
-Ali aparecem todos os pedidos com os dados completos.
+Ali dá para consultar os pedidos em tela: buscar pelo
+nome do cliente, telefone, produto ou sabor; filtrar
+pela data da entrega e pela forma de pagamento; e ver
+o resumo com a quantidade de pedidos e o total a pagar.
+Cada pedido aparece com os dados completos, incluindo
+valor a pagar e forma de pagamento.
 Em cada pedido dá para:
 - tocar em "WhatsApp do cliente" para abrir a conversa
   com o resumo já pronto (dá para editar antes de enviar);

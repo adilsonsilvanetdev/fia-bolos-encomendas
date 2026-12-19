@@ -3,23 +3,32 @@
 App simples de cadastro de encomendas da **Fia Bolos & Doces**
 (@bolos_e_doces_da_fia), baseado na ficha de encomenda em PDF.
 
-**Versão 1.0.0** — primeira versão para o GitHub.
+**Versão 1.1.0** — valor a pagar, forma de pagamento, consulta de pedidos, ícone de aplicativo e uso offline.
+
+App no ar: https://adilsonsilvanetdev.github.io/fia-bolos-encomendas/
 
 ## Como funciona
 
 - **Primeira tela: cadastro**, igual à ficha (dados do cliente, dados da
-  encomenda, data e entrega, observações), sem valores.
+  encomenda, data e entrega, valor e pagamento, observações).
+- **Valor a pagar** em R$ e **forma de pagamento** selecionável:
+  Crédito, Débito, Pix ou Dinheiro.
 - Opções selecionáveis: produto (pode marcar mais de um), sabor
   (10 sabores mais comuns, pode marcar mais de um) e peso
   (500 g a 5 kg), sempre com opção "Outro".
 - Data com acesso ao calendário do aparelho e campo de horário.
-- Botão **Pedidos** no final do cadastro abre a segunda tela com os
-  dados completos de cada pedido.
+- Botão **Pedidos** no final do cadastro abre a **consulta de pedidos
+  em tela**: busca por cliente/telefone/produto/sabor, filtro por data
+  de entrega e por forma de pagamento, resumo com a quantidade de
+  pedidos e o total a pagar, e os dados completos de cada pedido.
 - Botão verde **WhatsApp do cliente** em cada pedido, com a mensagem
   de resumo já pronta e editável antes de enviar.
 - **Exportar planilha** e **Importar planilha** (CSV que abre no
   Excel e no Google Planilhas), sem duplicar pedidos na importação.
 - Visual claro em rosa claro, com a logo original.
+- **Ícone de aplicativo** (logo da Fia) ao salvar o atalho na tela
+  inicial, abrindo em tela cheia, e **funcionamento offline** depois
+  da primeira abertura com internet.
 
 ## Sem banco de dados
 
@@ -44,10 +53,13 @@ Os pedidos ficam salvos somente no aparelho de quem usa
 ## Estrutura
 
 ```
-index.html        app completo em um arquivo (HTML, CSS, JavaScript
-                  e a logo original embutida)
-INSTRUCOES.txt    texto de instruções para encaminhar a quem vai usar
-CHANGELOG.md      histórico de versões
+index.html           app completo (HTML, CSS, JavaScript e a logo
+                     original embutida)
+manifest.webmanifest nome/ícone do aplicativo ao salvar na tela inicial
+sw.js                funcionamento offline
+icons/               ícones do aplicativo (logo original)
+INSTRUCOES.txt       texto de instruções para encaminhar a quem vai usar
+CHANGELOG.md         histórico de versões
 ```
 
 ## Planilha exportada
@@ -56,5 +68,5 @@ Arquivo `encomendas-fia-bolos-e-doces-AAAA-MM-DD.csv`, com separador
 `;` e acentos corretos, uma linha por pedido e as colunas da ficha
 (cliente, telefone/WhatsApp, datas, produto, descrição, sabor,
 recheio, quantidade, tamanho/peso, horário, retirada ou entrega,
-endereço e observações). Produtos e sabores múltiplos aparecem
+endereço, valor a pagar, forma de pagamento e observações). Produtos e sabores múltiplos aparecem
 juntos, separados por ` + `.
