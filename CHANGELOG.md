@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.1.1 — 2026-12-18
+
+- Espaçamento maior nos cartões de pedido: o rótulo
+  "Telefone/WhatsApp" não fica mais sobre o número no celular.
+
 ## 1.1.0 — 2026-12-18
 
 - Seção "4. Valor e pagamento" no cadastro: valor a pagar em R$ e

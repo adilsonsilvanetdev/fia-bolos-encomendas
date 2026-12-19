@@ -3,7 +3,7 @@
 App simples de cadastro de encomendas da **Fia Bolos & Doces**
 (@bolos_e_doces_da_fia), baseado na ficha de encomenda em PDF.
 
-**Versão 1.1.0** — valor a pagar, forma de pagamento, consulta de pedidos, ícone de aplicativo e uso offline.
+**Versão 1.1.1** — valor a pagar, forma de pagamento, consulta de pedidos, ícone de aplicativo e uso offline.
 
 App no ar: https://adilsonsilvanetdev.github.io/fia-bolos-encomendas/
 
