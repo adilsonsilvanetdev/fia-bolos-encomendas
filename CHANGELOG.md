@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.2.3 — 2026-12-20
+
+- Parte rosa do topo (logo e título) alinhada dentro do cartão,
+  na mesma largura e contorno dos demais cartões.
+
 ## 1.2.2 — 2026-12-20
 
 - Fundo cinza, para o contorno dos cartões brancos aparecer bem.
