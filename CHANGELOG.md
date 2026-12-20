@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.2.2 — 2026-12-20
+
+- Fundo cinza, para o contorno dos cartões brancos aparecer bem.
+- Títulos das seções dentro do contorno do cartão.
+
 ## 1.2.1 — 2026-12-19
 
 - Botões − e + da quantidade e o número menores.
