@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.3.0 — 2026-12-21
+
+- Resumo em tabela na consulta de pedidos, similar ao app de
+  churrasqueiro: Nome | Telefone | Data | Hora | Produto | Valor,
+  com linha de total, respeitando busca e filtros.
+
 ## 1.2.3 — 2026-12-20
 
 - Parte rosa do topo (logo e título) alinhada dentro do cartão,
