@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.4.1 — 2026-12-21
+
+- Cartão completo com fonte menor e novo layout em linhas:
+  Telefone/WhatsApp + Data do Pedido, Produto, Descrição,
+  Sabor, Quantidade + Peso, Endereço, Valor + Taxa de
+  entrega + Total do pedido, Forma de pagto, Observações.
+
 ## 1.4.0 — 2026-12-21
 
 - Filtro por mês e por período (de/até) na consulta de pedidos,

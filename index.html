@@ -60,9 +60,10 @@
   .oculto{display:none!important}
   .pedido h3{margin:0 0 4px;font-size:18px}
   .pedido .quando{color:var(--rosa-forte);font-weight:700;margin:0 0 10px}
-  .pedido dl{margin:0;display:grid;grid-template-columns:155px 1fr;gap:9px 16px;font-size:15px;line-height:1.45}
-  .pedido dt{color:var(--suave);font-weight:600;overflow-wrap:anywhere}
-  .pedido dd{margin:0;overflow-wrap:anywhere}
+  .detalhes{font-size:13px;line-height:1.55}
+  .det-linha{display:flex;flex-wrap:wrap;gap:2px 18px}
+  .det-item{overflow-wrap:anywhere}
+  .det-item b{color:var(--suave);font-weight:600}
   .vazio{text-align:center;color:var(--suave);padding:26px 10px}
   .backup{font-size:13px;color:var(--suave);text-align:center;margin-top:10px}
   .quantidade{display:flex;align-items:center;gap:10px}
@@ -86,7 +87,7 @@
   .resumo-tabela th:nth-child(5){width:74px}
   .resumo-tabela td.valor,.resumo-tabela th.valor{text-align:right}
   .resumo-tabela tfoot td{font-weight:700;color:var(--rosa-forte);border-bottom:none}
-  @media (max-width:480px){.pedido dl{grid-template-columns:148px 1fr;gap:9px 14px}}
+
 </style>
 </head>
 <body>
@@ -227,7 +228,7 @@
 </div>
 <script>
 "use strict";
-/* Fia Bolos & Doces — Encomendas (v1.4.0)
+/* Fia Bolos & Doces — Encomendas (v1.4.1)
    Sem banco de dados: os pedidos ficam no localStorage deste aparelho.
    A planilha exportada (CSV) é a cópia de segurança. */
 
@@ -500,8 +501,13 @@ function linkWhatsApp(p){
   ].filter(Boolean);
   return "https://wa.me/" + numero + "?text=" + encodeURIComponent(linhas.join("\n"));
 }
-function linha(rotulo, valor){
-  return valor ? "<dt>" + escapar(rotulo) + "</dt><dd>" + escapar(valor) + "</dd>" : "";
+function item(rotulo, valor){
+  return valor ? '<span class="det-item"><b>' + escapar(rotulo) + ":</b> " +
+    escapar(valor) + "</span>" : "";
+}
+function detLinha(){
+  const itens = [...arguments].join("");
+  return itens ? '<div class="det-linha">' + itens + "</div>" : "";
 }
 function renderizarPedidos(){
   const caixa = $("lista-pedidos");
@@ -546,23 +552,22 @@ function renderizarPedidos(){
       "<h3>" + escapar(p.cliente) + "</h3>" +
       '<p class="quando">' + escapar(dataBR(p.dataEntrega)) +
         (p.horario ? " às " + escapar(p.horario) : "") + " • " + escapar(p.entrega) + "</p>" +
-      "<dl>" +
-        linha("Telefone/WhatsApp", p.telefone) +
-        linha("Data do pedido", dataBR(p.dataPedido)) +
-        linha("Produto", p.produtos.join(" + ")) +
-        linha("Descrição", p.descricao) +
-        linha("Sabor", saboresTexto(p)) +
-        linha("Recheio", p.recheio) +
-        linha("Quantidade", p.quantidade) +
-        linha("Tamanho/Peso", pesoTexto(p)) +
-        linha("Endereço", p.endereco) +
-        linha("Valor a pagar", dinheiro(p.valorPagar)) +
-        linha("Taxa de entrega", p.entrega === ENTREGAS[1] ? dinheiro(p.taxaEntrega) : "") +
-        linha("Total do pedido", (p.valorPagar !== null || p.taxaEntrega)
-          ? dinheiro(totalPedido(p)) : "") +
-        linha("Forma de pagamento", p.formaPagamento) +
-        linha("Observações", p.observacoes) +
-      "</dl>" +
+      '<div class="detalhes">' +
+        detLinha(item("Telefone/WhatsApp", p.telefone),
+                 item("Data do Pedido", dataBR(p.dataPedido))) +
+        detLinha(item("Produto", p.produtos.join(" + "))) +
+        detLinha(item("Descrição", p.descricao)) +
+        detLinha(item("Sabor", saboresTexto(p))) +
+        detLinha(item("Quantidade", p.quantidade), item("Peso", pesoTexto(p))) +
+        detLinha(item("Endereço", p.endereco)) +
+        detLinha(item("Valor", dinheiro(p.valorPagar)),
+                 item("Taxa de entrega",
+                   p.entrega === ENTREGAS[1] ? dinheiro(p.taxaEntrega) : ""),
+                 item("Total do pedido", (p.valorPagar !== null || p.taxaEntrega)
+                   ? dinheiro(totalPedido(p)) : "")) +
+        detLinha(item("Forma de pagto", p.formaPagamento)) +
+        detLinha(item("Observações", p.observacoes)) +
+      "</div>" +
       '<div class="botoes">' +
         (whats
           ? '<a class="btn btn-whats btn-pequeno" target="_blank" rel="noopener" href="' +
