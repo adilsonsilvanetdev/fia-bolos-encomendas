@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.3.2 — 2026-12-21
+
+- Resumo sem a coluna Telefone (relatório interno):
+  Nome | Data | Hora | Produto | Valor, com Data e Hora
+  em colunas fixas estreitas.
+
 ## 1.3.1 — 2026-12-21
 
 - Fonte menor na tabela Resumo para cada pedido caber numa
