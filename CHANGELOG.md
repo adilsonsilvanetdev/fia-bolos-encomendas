@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.3.3 — 2026-12-21
+
+- Resumo preenchendo a largura com os demais campos após a
+  retirada do telefone: texto inteiro, sem corte, fonte
+  ajustada automaticamente para caber numa linha só.
+
 ## 1.3.2 — 2026-12-21
 
 - Resumo sem a coluna Telefone (relatório interno):
