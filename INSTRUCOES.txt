@@ -1,5 +1,8 @@
 COMO USAR O APP DE ENCOMENDAS — FIA BOLOS & DOCES
 
+Link do app: https://adilsonsilvanetdev.github.io/fia-bolos-encomendas/
+Abra no celular e salve o atalho na tela inicial: o ícone é a logo da Fia e o app abre em tela cheia, até sem internet depois da primeira abertura.
+
 1) CADASTRAR UM PEDIDO
 Ao abrir o app, a primeira tela já é o cadastro, igual à ficha.
 Preencha os dados do cliente e da encomenda, toque nas opções
@@ -12,11 +15,16 @@ Pix ou Dinheiro). Depois toque em "Salvar pedido".
 2) CONSULTAR OS PEDIDOS
 Toque em "Pedidos", no final da tela de cadastro.
 Ali dá para consultar os pedidos em tela: buscar pelo
-nome do cliente, telefone, produto ou sabor; filtrar
-pela data da entrega e pela forma de pagamento; e ver
-o resumo com a quantidade de pedidos e o total a pagar.
-Cada pedido aparece com os dados completos, incluindo
-valor a pagar e forma de pagamento.
+nome do cliente, telefone, produto ou sabor; e filtrar
+pela data da entrega, pelo mês, pelo período (De / Até)
+e pela forma de pagamento. Os filtros combinam entre si,
+e "Limpar filtros" limpa todos de uma vez.
+No topo da consulta aparece o Resumo em tabela, um pedido
+por linha: Nome | Data | Hora | Produto | Valor, com o
+total somado no final. O Resumo e os cartões abaixo mostram
+só os pedidos do mês/período escolhido.
+Cada pedido aparece também em cartão com os dados completos,
+incluindo telefone, valor a pagar e forma de pagamento.
 Em cada pedido dá para:
 - tocar em "WhatsApp do cliente" para abrir a conversa
   com o resumo já pronto (dá para editar antes de enviar);
@@ -40,6 +48,7 @@ banco de dados. Por isso:
 RESUMO RÁPIDO
 Cadastrar: tela inicial > Salvar pedido
 Consultar: botão Pedidos
+Ver o mês ou período: Pedidos > Mês ou Período (De / Até)
 Chamar o cliente: WhatsApp do cliente
 Backup: Pedidos > Exportar planilha
 Recuperar: Pedidos > Importar planilha
