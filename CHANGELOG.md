@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.3.1 — 2026-12-21
+
+- Fonte menor na tabela Resumo para cada pedido caber numa
+  única linha, sem quebras.
+
 ## 1.3.0 — 2026-12-21
 
 - Resumo em tabela na consulta de pedidos, similar ao app de
