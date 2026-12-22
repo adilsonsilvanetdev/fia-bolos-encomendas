@@ -3,7 +3,7 @@
 App simples de cadastro de encomendas da **Fia Bolos & Doces**
 (@bolos_e_doces_da_fia), baseado na ficha de encomenda em PDF.
 
-**Versão 1.3.3** — topo rosa alinhado no cartão, fundo cinza com contorno dos cartões visível e títulos das seções dentro do cartão; quantidade com −/+, taxa de entrega somada ao total, valor a pagar, forma de pagamento, consulta de pedidos, ícone de aplicativo e uso offline.
+**Versão 1.4.0** — topo rosa alinhado no cartão, fundo cinza com contorno dos cartões visível e títulos das seções dentro do cartão; quantidade com −/+, taxa de entrega somada ao total, valor a pagar, forma de pagamento, consulta de pedidos, ícone de aplicativo e uso offline.
 
 App no ar: https://adilsonsilvanetdev.github.io/fia-bolos-encomendas/
 
@@ -21,7 +21,7 @@ App no ar: https://adilsonsilvanetdev.github.io/fia-bolos-encomendas/
 - Data com acesso ao calendário do aparelho e campo de horário.
 - Botão **Pedidos** no final do cadastro abre a **consulta de pedidos
   em tela**: busca por cliente/telefone/produto/sabor, filtro por data
-  de entrega e por forma de pagamento, resumo com a quantidade de
+  de entrega, mês, período (de/até) e forma de pagamento, resumo com a quantidade de
   pedidos e o total a pagar, e os dados completos de cada pedido.
 - Botão verde **WhatsApp do cliente** em cada pedido, com a mensagem
   de resumo já pronta e editável antes de enviar.

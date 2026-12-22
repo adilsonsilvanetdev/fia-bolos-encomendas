@@ -73,6 +73,7 @@
   .quantidade .numero{font-size:19px;font-weight:700;min-width:32px;text-align:center}
   .total-pedido{background:var(--rosa-claro);border-radius:12px;padding:12px 14px;
     margin-top:14px;font-size:17px;font-weight:700;color:var(--rosa-forte);text-align:center}
+  .periodo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .resumo{background:var(--rosa-claro);border-radius:12px;padding:12px 14px;
     margin:14px 0;font-weight:700;color:var(--rosa-forte);text-align:center}
   .resumo-tabela{width:100%;border-collapse:collapse;
@@ -188,6 +189,19 @@
       <input type="text" id="busca" placeholder="Cliente, telefone, produto ou sabor">
       <label for="filtro-data">Data da entrega</label>
       <input type="date" id="filtro-data">
+      <label for="filtro-mes">Mês</label>
+      <input type="month" id="filtro-mes">
+      <label>Período</label>
+      <div class="periodo">
+        <div>
+          <label for="filtro-de">De</label>
+          <input type="date" id="filtro-de">
+        </div>
+        <div>
+          <label for="filtro-ate">Até</label>
+          <input type="date" id="filtro-ate">
+        </div>
+      </div>
       <label>Forma de pagamento</label>
       <div class="chips" id="filtro-pagamento"></div>
       <div class="botoes">
@@ -213,7 +227,7 @@
 </div>
 <script>
 "use strict";
-/* Fia Bolos & Doces — Encomendas (v1.3.3)
+/* Fia Bolos & Doces — Encomendas (v1.4.0)
    Sem banco de dados: os pedidos ficam no localStorage deste aparelho.
    A planilha exportada (CSV) é a cópia de segurança. */
 
@@ -228,7 +242,7 @@ const PAGAMENTOS = ["Crédito","Débito","Pix","Dinheiro"];
 let pedidos = carregar();
 let editandoId = null;
 const selecao = { produtos:new Set(), sabores:new Set(), peso:"", entrega:ENTREGAS[0], pagamento:"" };
-const filtro = { busca:"", data:"", pagamento:"" };
+const filtro = { busca:"", data:"", mes:"", de:"", ate:"", pagamento:"" };
 let quantidadeAtual = 1;
 
 const $ = id => document.getElementById(id);
@@ -366,9 +380,14 @@ montarChips("filtro-pagamento", ["Todos"].concat(PAGAMENTOS), v => {
 pintarChips("filtro-pagamento", new Set(["Todos"]));
 $("busca").addEventListener("input", e => { filtro.busca = e.target.value; renderizarPedidos(); });
 $("filtro-data").addEventListener("change", e => { filtro.data = e.target.value; renderizarPedidos(); });
+$("filtro-mes").addEventListener("change", e => { filtro.mes = e.target.value; renderizarPedidos(); });
+$("filtro-de").addEventListener("change", e => { filtro.de = e.target.value; renderizarPedidos(); });
+$("filtro-ate").addEventListener("change", e => { filtro.ate = e.target.value; renderizarPedidos(); });
 $("btn-limpar-filtros").addEventListener("click", () => {
-  filtro.busca = ""; filtro.data = ""; filtro.pagamento = "";
-  $("busca").value = ""; $("filtro-data").value = "";
+  filtro.busca = ""; filtro.data = ""; filtro.mes = "";
+  filtro.de = ""; filtro.ate = ""; filtro.pagamento = "";
+  $("busca").value = ""; $("filtro-data").value = ""; $("filtro-mes").value = "";
+  $("filtro-de").value = ""; $("filtro-ate").value = "";
   pintarChips("filtro-pagamento", new Set(["Todos"]));
   renderizarPedidos();
 });
@@ -489,6 +508,9 @@ function renderizarPedidos(){
   const termo = filtro.busca.trim().toLowerCase();
   const ordenados = [...pedidos]
     .filter(p => !filtro.data || p.dataEntrega === filtro.data)
+    .filter(p => !filtro.mes || p.dataEntrega.startsWith(filtro.mes))
+    .filter(p => !filtro.de || p.dataEntrega >= filtro.de)
+    .filter(p => !filtro.ate || p.dataEntrega <= filtro.ate)
     .filter(p => !filtro.pagamento || p.formaPagamento === filtro.pagamento)
     .filter(p => !termo || [p.cliente, p.telefone, p.produtos.join(" "),
       saboresTexto(p)].join(" ").toLowerCase().includes(termo))

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.4.0 — 2026-12-21
+
+- Filtro por mês e por período (de/até) na consulta de pedidos,
+  combinando com busca, data e forma de pagamento.
+
 ## 1.3.3 — 2026-12-21
 
 - Resumo preenchendo a largura com os demais campos após a
