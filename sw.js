@@ -1,7 +1,7 @@
 // Fia Bolos & Doces — Encomendas
 // Rede primeiro: sempre busca a versão mais nova; o cache só entra
 // quando não há internet, para o app abrir offline no aparelho.
-const CACHE = "fia-encomendas-v1";
+const CACHE = "fia-encomendas-v2";
 const ARQUIVOS = [
   "./",
   "./index.html",
