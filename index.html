@@ -87,6 +87,12 @@
   .resumo-tabela th:nth-child(5){width:74px}
   .resumo-tabela td.valor,.resumo-tabela th.valor{text-align:right}
   .resumo-tabela tfoot td{font-weight:700;color:var(--rosa-forte);border-bottom:none}
+  .relatorio{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;text-align:left;font-size:14px}
+  .relatorio .linha{display:flex;justify-content:space-between;gap:8px}
+  .relatorio .rotulo{font-weight:600}
+  .situacao-cartao{margin-top:10px}
+  .situacao-cartao .rotulo-situacao{font-size:13px;font-weight:600;color:var(--suave);margin-bottom:6px}
+  .chip-pequeno{padding:7px 11px;font-size:13px}
 
 </style>
 </head>
@@ -160,6 +166,8 @@
         <div class="total-pedido" id="total-pedido">Total do pedido: R$ 0,00</div>
         <label>Forma de pagamento</label>
         <div class="chips" id="pagamento"></div>
+        <label>Situação <span class="dica">(Finalizada = entregue e paga)</span></label>
+        <div class="chips" id="situacao"></div>
       </section>
 
       <section class="card">
@@ -172,7 +180,7 @@
         <button type="button" class="btn btn-secundario" id="btn-pedidos">Pedidos</button>
       </div>
     </form>
-    <p class="rodape">Obrigada pela preferência e confiança!<br>@bolos_e_doces_da_fia</p>
+    <p class="rodape">Obrigada pela preferência e confiança!<br>@bolos_e_doces_da_fia<br>v1.5.0</p>
   </main>
 
   <!-- TELA 2: PEDIDOS (dados completos + exportar/importar) -->
@@ -205,6 +213,8 @@
       </div>
       <label>Forma de pagamento</label>
       <div class="chips" id="filtro-pagamento"></div>
+      <label>Situação</label>
+      <div class="chips" id="filtro-situacao"></div>
       <div class="botoes">
         <button type="button" class="btn btn-secundario btn-pequeno" id="btn-limpar-filtros">Limpar filtros</button>
       </div>
@@ -228,7 +238,7 @@
 </div>
 <script>
 "use strict";
-/* Fia Bolos & Doces — Encomendas (v1.4.1)
+/* Fia Bolos & Doces — Encomendas (v1.5.0)
    Sem banco de dados: os pedidos ficam no localStorage deste aparelho.
    A planilha exportada (CSV) é a cópia de segurança. */
 
@@ -239,11 +249,12 @@ const SABORES  = ["Chocolate","Brigadeiro","Morango","Leite Ninho","Coco","Limã
 const PESOS    = ["500 g","1 kg","1,5 kg","2 kg","2,5 kg","3 kg","4 kg","5 kg","Outro"];
 const ENTREGAS = ["Retirada no local","Entrega (combinar taxa)"];
 const PAGAMENTOS = ["Crédito","Débito","Pix","Dinheiro"];
+const SITUACOES = ["Pendente","Entregue","Finalizada"];
 
 let pedidos = carregar();
 let editandoId = null;
-const selecao = { produtos:new Set(), sabores:new Set(), peso:"", entrega:ENTREGAS[0], pagamento:"" };
-const filtro = { busca:"", data:"", mes:"", de:"", ate:"", pagamento:"" };
+const selecao = { produtos:new Set(), sabores:new Set(), peso:"", entrega:ENTREGAS[0], pagamento:"", situacao:SITUACOES[0] };
+const filtro = { busca:"", data:"", mes:"", de:"", ate:"", pagamento:"", situacao:"" };
 let quantidadeAtual = 1;
 
 const $ = id => document.getElementById(id);
@@ -278,6 +289,7 @@ function normalizarPedido(p){
     taxaEntrega: (p.taxaEntrega === null || p.taxaEntrega === undefined || p.taxaEntrega === "")
       ? null : Number(p.taxaEntrega),
     formaPagamento: p.formaPagamento || "",
+    situacao: SITUACOES.includes(p.situacao) ? p.situacao : SITUACOES[0],
     observacoes: p.observacoes || ""
   };
 }
@@ -351,6 +363,7 @@ function atualizarFormulario(){
   pintarChips("pesos", new Set(selecao.peso ? [selecao.peso] : []));
   pintarChips("entrega", new Set([selecao.entrega]));
   pintarChips("pagamento", new Set(selecao.pagamento ? [selecao.pagamento] : []));
+  pintarChips("situacao", new Set([selecao.situacao]));
   $("sabor-outro").classList.toggle("aberto", selecao.sabores.has("Outro"));
   $("peso-outro").classList.toggle("aberto", selecao.peso === "Outro");
   $("endereco-wrap").classList.toggle("oculto", selecao.entrega !== ENTREGAS[1]);
@@ -373,6 +386,13 @@ montarChips("entrega",  ENTREGAS, v => { selecao.entrega = v; atualizarFormulari
 montarChips("pagamento", PAGAMENTOS, v => {
   selecao.pagamento = selecao.pagamento === v ? "" : v; atualizarFormulario();
 });
+montarChips("situacao", SITUACOES, v => { selecao.situacao = v; atualizarFormulario(); });
+montarChips("filtro-situacao", ["Todas"].concat(SITUACOES), v => {
+  filtro.situacao = v === "Todas" ? "" : v;
+  pintarChips("filtro-situacao", new Set([filtro.situacao || "Todas"]));
+  renderizarPedidos();
+});
+pintarChips("filtro-situacao", new Set(["Todas"]));
 montarChips("filtro-pagamento", ["Todos"].concat(PAGAMENTOS), v => {
   filtro.pagamento = v === "Todos" ? "" : v;
   pintarChips("filtro-pagamento", new Set([filtro.pagamento || "Todos"]));
@@ -386,10 +406,11 @@ $("filtro-de").addEventListener("change", e => { filtro.de = e.target.value; ren
 $("filtro-ate").addEventListener("change", e => { filtro.ate = e.target.value; renderizarPedidos(); });
 $("btn-limpar-filtros").addEventListener("click", () => {
   filtro.busca = ""; filtro.data = ""; filtro.mes = "";
-  filtro.de = ""; filtro.ate = ""; filtro.pagamento = "";
+  filtro.de = ""; filtro.ate = ""; filtro.pagamento = ""; filtro.situacao = "";
   $("busca").value = ""; $("filtro-data").value = ""; $("filtro-mes").value = "";
   $("filtro-de").value = ""; $("filtro-ate").value = "";
   pintarChips("filtro-pagamento", new Set(["Todos"]));
+  pintarChips("filtro-situacao", new Set(["Todas"]));
   renderizarPedidos();
 });
 
@@ -400,6 +421,7 @@ function limparFormulario(){
   $("data-pedido").value = hojeISO();
   selecao.produtos.clear(); selecao.sabores.clear();
   selecao.peso = ""; selecao.entrega = ENTREGAS[0]; selecao.pagamento = "";
+  selecao.situacao = SITUACOES[0];
   quantidadeAtual = 1;
   $("btn-salvar").textContent = "Salvar pedido";
   atualizarFormulario();
@@ -426,6 +448,7 @@ function lerFormulario(){
     taxaEntrega: selecao.entrega === ENTREGAS[1]
       ? lerDinheiro($("taxa-entrega").value) : null,
     formaPagamento: selecao.pagamento,
+    situacao: selecao.situacao,
     observacoes: $("observacoes").value.trim()
   });
 }
@@ -461,6 +484,7 @@ function preencherFormulario(p){
   if (selecao.peso === "Outro" && !p.pesoOutro) $("peso-outro").value = p.peso;
   selecao.entrega = ENTREGAS.includes(p.entrega) ? p.entrega : ENTREGAS[0];
   selecao.pagamento = PAGAMENTOS.includes(p.formaPagamento) ? p.formaPagamento : "";
+  selecao.situacao = SITUACOES.includes(p.situacao) ? p.situacao : SITUACOES[0];
   $("btn-salvar").textContent = "Salvar alterações";
   atualizarFormulario();
 }
@@ -518,6 +542,7 @@ function renderizarPedidos(){
     .filter(p => !filtro.de || p.dataEntrega >= filtro.de)
     .filter(p => !filtro.ate || p.dataEntrega <= filtro.ate)
     .filter(p => !filtro.pagamento || p.formaPagamento === filtro.pagamento)
+    .filter(p => !filtro.situacao || p.situacao === filtro.situacao)
     .filter(p => !termo || [p.cliente, p.telefone, p.produtos.join(" "),
       saboresTexto(p)].join(" ").toLowerCase().includes(termo))
     .sort((a,b) => (a.dataEntrega + a.horario).localeCompare(b.dataEntrega + b.horario));
@@ -537,9 +562,24 @@ function renderizarPedidos(){
     fonte -= .5;
     tabela.style.fontSize = fonte + "px";
   }
-  $("resumo-consulta").textContent = ordenados.length +
-    (ordenados.length === 1 ? " pedido" : " pedidos") +
-    " • Total a pagar: " + dinheiro(total);
+  const grupo = situacao => {
+    const lista = ordenados.filter(p => p.situacao === situacao);
+    return { n: lista.length,
+             valor: lista.reduce((soma, p) => soma + totalPedido(p), 0) };
+  };
+  const pendentes = grupo("Pendente"), entregues = grupo("Entregue"),
+        finalizadas = grupo("Finalizada");
+  const linhaRelatorio = (rotulo, g) =>
+    '<div class="linha"><span class="rotulo">' + rotulo + " (" + g.n + ")</span>" +
+    "<span>" + escapar(dinheiro(g.valor)) + "</span></div>";
+  $("resumo-consulta").innerHTML =
+    '<div class="relatorio">' +
+    linhaRelatorio("Já recebido", finalizadas) +
+    linhaRelatorio("Entregue", entregues) +
+    linhaRelatorio("A receber",
+      { n: pendentes.n + entregues.n, valor: pendentes.valor + entregues.valor }) +
+    linhaRelatorio("Total geral", { n: ordenados.length, valor: total }) +
+    "</div>";
   if (!ordenados.length){
     caixa.innerHTML = '<div class="card vazio">' + (pedidos.length
       ? "Nenhum pedido encontrado nesta consulta."
@@ -565,9 +605,16 @@ function renderizarPedidos(){
                    p.entrega === ENTREGAS[1] ? dinheiro(p.taxaEntrega) : ""),
                  item("Total do pedido", (p.valorPagar !== null || p.taxaEntrega)
                    ? dinheiro(totalPedido(p)) : "")) +
-        detLinha(item("Forma de pagto", p.formaPagamento)) +
+        detLinha(item("Forma de pagto", p.formaPagamento),
+                 item("Situação", p.situacao)) +
         detLinha(item("Observações", p.observacoes)) +
       "</div>" +
+      '<div class="situacao-cartao"><div class="rotulo-situacao">Situação</div>' +
+        '<div class="chips">' + SITUACOES.map(s =>
+          '<button type="button" class="chip chip-pequeno" data-situacao-id="' +
+          escapar(p.id) + '" data-situacao-valor="' + escapar(s) +
+          '" aria-pressed="' + (p.situacao === s ? "true" : "false") + '">' +
+          escapar(s) + "</button>").join("") + "</div></div>" +
       '<div class="botoes">' +
         (whats
           ? '<a class="btn btn-whats btn-pequeno" target="_blank" rel="noopener" href="' +
@@ -580,6 +627,15 @@ function renderizarPedidos(){
           escapar(p.id) + '">Excluir</button>' +
       "</div></article>";
   }).join("");
+  caixa.querySelectorAll("[data-situacao-id]").forEach(b =>
+    b.addEventListener("click", () => {
+      const p = pedidos.find(x => x.id === b.dataset.situacaoId);
+      if (p && SITUACOES.includes(b.dataset.situacaoValor)){
+        p.situacao = b.dataset.situacaoValor;
+        gravar(); renderizarPedidos();
+        aviso("Situação de " + p.cliente + ": " + p.situacao + ".");
+      }
+    }));
   caixa.querySelectorAll("[data-editar]").forEach(b =>
     b.addEventListener("click", () => {
       const p = pedidos.find(x => x.id === b.dataset.editar);
@@ -598,7 +654,7 @@ function renderizarPedidos(){
 /* ---------- exportar / importar planilha (CSV) ---------- */
 const COLUNAS = ["Cliente","Telefone/WhatsApp","Data do pedido","Produto","Descrição",
   "Sabor","Recheio","Quantidade","Tamanho/Peso","Data da entrega","Horário",
-  "Retirada ou entrega","Endereço","Valor a pagar","Taxa de entrega","Total do pedido","Forma de pagamento","Observações"];
+  "Retirada ou entrega","Endereço","Valor a pagar","Taxa de entrega","Total do pedido","Forma de pagamento","Situação","Observações"];
 function celulaCSV(valor){
   const texto = String(valor ?? "");
   return /[";\n]/.test(texto) ? '"' + texto.replace(/"/g, '""') + '"' : texto;
@@ -617,7 +673,7 @@ $("btn-exportar").addEventListener("click", () => {
       ? p.taxaEntrega.toLocaleString("pt-BR", {minimumFractionDigits:2, useGrouping:false}) : "",
     (p.valorPagar !== null || p.taxaEntrega)
       ? totalPedido(p).toLocaleString("pt-BR", {minimumFractionDigits:2, useGrouping:false}) : "",
-    p.formaPagamento, p.observacoes
+    p.formaPagamento, p.situacao, p.observacoes
   ].map(celulaCSV).join(";")));
   const arquivo = new Blob(["\ufeff" + linhas.join("\r\n")],
     {type:"text/csv;charset=utf-8"});
@@ -707,6 +763,7 @@ $("arquivo-importar").addEventListener("change", evento => {
                                 pegar(linha, "Valor total")),
         taxaEntrega: lerDinheiro(pegar(linha, "Taxa de entrega")),
         formaPagamento: pegar(linha, "Forma de pagamento"),
+        situacao: pegar(linha, "Situação"),
         observacoes: pegar(linha, "Observações")
       });
       if (!pedido.cliente || !pedido.produtos.length) return;

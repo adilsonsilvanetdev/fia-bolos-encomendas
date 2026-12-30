@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## 1.5.0 — 2026-12-30
+
+- Situação por encomenda: Pendente, Entregue ou Finalizada
+  (entregue e paga), selecionável no cadastro/edição e no
+  cartão em Pedidos. Encomendas antigas entram como Pendente.
+- Filtro por situação combinando com os demais filtros.
+- Relatório do período filtrado: Já recebido (Finalizada),
+  Entregue, A receber e Total geral, com contagem e valor.
+- Planilha exportada ganha a coluna Situação; importar
+  planilha antiga sem a coluna continua funcionando.
+
 ## 1.4.1 — 2026-12-21
 
 - Cartão completo com fonte menor e novo layout em linhas:
