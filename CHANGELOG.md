@@ -3,8 +3,8 @@
 ## 1.5.0 — 2026-12-30
 
 - Situação por encomenda: Pendente, Entregue ou Finalizada
-  (entregue e paga), selecionável no cadastro/edição e no
-  cartão em Pedidos. Encomendas antigas entram como Pendente.
+  (entregue e paga), trocável só no cartão em Pedidos
+  (botões pequenos, um toque); encomenda nova entra Pendente. Encomendas antigas entram como Pendente.
 - Filtro por situação combinando com os demais filtros.
 - Relatório do período filtrado: Já recebido (Finalizada),
   Entregue, A receber e Total geral, com contagem e valor.

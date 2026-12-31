@@ -10,9 +10,10 @@ para selecionar: produto (pode marcar mais de um), sabor
 (pode marcar mais de um), peso e retirada/entrega.
 Escolha a data no calendário, informe o horário, o valor
 a pagar e toque na forma de pagamento (Crédito, Débito,
-Pix ou Dinheiro) e a situação da encomenda: Pendente,
-Entregue ou Finalizada (entregue e paga). Depois toque
-em "Salvar pedido".
+Pix ou Dinheiro). Depois toque em "Salvar pedido".
+A encomenda nova entra como Pendente; a situação
+(Entregue ou Finalizada = entregue e paga) é trocada
+depois, nos botões do cartão em "Pedidos".
 
 2) CONSULTAR OS PEDIDOS
 Toque em "Pedidos", no final da tela de cadastro.

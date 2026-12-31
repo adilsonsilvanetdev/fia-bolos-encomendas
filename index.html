@@ -90,9 +90,13 @@
   .relatorio{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;text-align:left;font-size:14px}
   .relatorio .linha{display:flex;justify-content:space-between;gap:8px}
   .relatorio .rotulo{font-weight:600}
-  .situacao-cartao{margin-top:10px}
-  .situacao-cartao .rotulo-situacao{font-size:13px;font-weight:600;color:var(--suave);margin-bottom:6px}
-  .chip-pequeno{padding:7px 11px;font-size:13px}
+  .situacao-cartao{margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+  .situacao-cartao .rotulo-situacao{font-size:12px;font-weight:600;color:var(--suave)}
+  .situacao-cartao .chips{flex-wrap:nowrap;gap:5px}
+  .chip-pequeno{padding:4px 8px;font-size:12px;border-width:1px;white-space:nowrap}
+  .botoes-cartao{flex-wrap:nowrap;gap:6px}
+  .botoes-cartao .btn{min-width:0;padding:10px 6px;font-size:13px;white-space:nowrap}
+  .botoes-cartao .btn-whats{flex:1.5}
 
 </style>
 </head>
@@ -166,8 +170,6 @@
         <div class="total-pedido" id="total-pedido">Total do pedido: R$ 0,00</div>
         <label>Forma de pagamento</label>
         <div class="chips" id="pagamento"></div>
-        <label>Situação <span class="dica">(Finalizada = entregue e paga)</span></label>
-        <div class="chips" id="situacao"></div>
       </section>
 
       <section class="card">
@@ -363,7 +365,6 @@ function atualizarFormulario(){
   pintarChips("pesos", new Set(selecao.peso ? [selecao.peso] : []));
   pintarChips("entrega", new Set([selecao.entrega]));
   pintarChips("pagamento", new Set(selecao.pagamento ? [selecao.pagamento] : []));
-  pintarChips("situacao", new Set([selecao.situacao]));
   $("sabor-outro").classList.toggle("aberto", selecao.sabores.has("Outro"));
   $("peso-outro").classList.toggle("aberto", selecao.peso === "Outro");
   $("endereco-wrap").classList.toggle("oculto", selecao.entrega !== ENTREGAS[1]);
@@ -386,7 +387,6 @@ montarChips("entrega",  ENTREGAS, v => { selecao.entrega = v; atualizarFormulari
 montarChips("pagamento", PAGAMENTOS, v => {
   selecao.pagamento = selecao.pagamento === v ? "" : v; atualizarFormulario();
 });
-montarChips("situacao", SITUACOES, v => { selecao.situacao = v; atualizarFormulario(); });
 montarChips("filtro-situacao", ["Todas"].concat(SITUACOES), v => {
   filtro.situacao = v === "Todas" ? "" : v;
   pintarChips("filtro-situacao", new Set([filtro.situacao || "Todas"]));
@@ -615,7 +615,7 @@ function renderizarPedidos(){
           escapar(p.id) + '" data-situacao-valor="' + escapar(s) +
           '" aria-pressed="' + (p.situacao === s ? "true" : "false") + '">' +
           escapar(s) + "</button>").join("") + "</div></div>" +
-      '<div class="botoes">' +
+      '<div class="botoes botoes-cartao">' +
         (whats
           ? '<a class="btn btn-whats btn-pequeno" target="_blank" rel="noopener" href="' +
             escapar(whats) + '">WhatsApp do cliente</a>'
